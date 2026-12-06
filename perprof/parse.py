@@ -75,10 +75,10 @@ def parse_file(filename, parser_options):
             dictionary with the following keys:
 
             - subset (list): list with the name of the problems to use
-            - success (list): list with strings to mark sucess
+            - success (list): list with strings to mark success
             - mintime (float): minimum time running the solver
             - maxtime (float): maximum time running the solver
-        bool free_format: if False request that fail be mark with ``d``
+        free_format (bool): if False request that fail be mark with ``d``
 
     Returns:
         data (dict): performance profile data
@@ -149,8 +149,7 @@ def parse_file(filename, parser_options):
                             _("Problem has no time/cost: ") + pname + ".",
                         )
                     ) from exc
-                if time < options["mintime"]:
-                    time = options["mintime"]
+                time = max(time, options["mintime"])
                 if time >= options["maxtime"]:
                     continue
                 if parser_options["compare"] == "optimalvalues":

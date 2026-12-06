@@ -1,0 +1,3 @@
+[files]
+# Problem names in solver tables and Portuguese translations are not typos.
+extend-exclude = ["*.table", "perprof/locale/"]

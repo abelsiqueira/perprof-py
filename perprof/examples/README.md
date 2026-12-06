@@ -53,9 +53,9 @@ the folder `plots`, of which 4 are PDF files and 4 are PNG files.
 The files are:
 
 - ab - Compare solvers Alpha and Beta.
-- abc - Compare sovlers Alpha, Beta and Gamma.
+- abc - Compare solvers Alpha, Beta and Gamma.
 - ab-semilog - Compare solvers Alpha and Beta and plots on a semilog axis.
-- abc-semilog - Compare sovlers Alpha, Beta and Gamma and plots on a semilog
+- abc-semilog - Compare solvers Alpha, Beta and Gamma and plots on a semilog
   axis.
 
 ## Each solver
@@ -65,4 +65,4 @@ The solver Alpha returns `converged` on success. The unsuccessful results vary.
 The solver Beta returns `success` on success. The unsuccessful results are
 always `fail`.
 
-The ficticious solver Gamma is a combination of both.
+The fictitious solver Gamma is a combination of both.

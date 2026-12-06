@@ -195,7 +195,7 @@ class Profiler(prof.Pdata):
             types = ["", "loosely ", "densely "]
             str2output.append("  cycle list={")
             aux = ["solid"]
-            for k in range(0, len(self.solvers)):
+            for k in range(len(self.solvers)):
                 i = k % len(lines)
                 j = k // len(lines)
                 aux.append(f"  {{{types[j]}{lines[i]}}}")
@@ -212,7 +212,7 @@ class Profiler(prof.Pdata):
             lines = ["solid", "dashed", "dotted", "dashdotted", "dashdotdotted"]
             str2output.append("  cycle list={")
             aux = []
-            for k in range(0, len(self.solvers)):
+            for k in range(len(self.solvers)):
                 i = k % len(colors)
                 j = k // len(colors)
                 aux.append(f"  {{{colors[i]},{lines[j]}}}")

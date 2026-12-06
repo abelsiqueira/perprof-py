@@ -79,7 +79,7 @@ feature branch.
 - Branch into `release-vx.y.z`.
 - Update `CHANGELOG.md` (create a new release from the unreleased changes).
 - Update `x.y.z`in `pyproject.toml`, `perprof/__init__.py`.
-- Run the tests and the pre-commit for all files: `uv run pytest -v` and `uv run pre-commit run -a`.
+- Run the tests and the pre-commit for all files: `uv run pytest -v` and `uv run prek run -a`.
 - Commit.
 - Create a pull request.
 - Merge the pull request after the tests pass.

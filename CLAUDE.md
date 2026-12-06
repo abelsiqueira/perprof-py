@@ -6,13 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) and human contributo
 
 perprof-py is a Python package for generating performance profiles as described by Dolan and Moré. It creates visualizations comparing the performance of different solvers/algorithms using TikZ, matplotlib, or Bokeh backends.
 
-**Requirements**: Python 3.8+ (tested on 3.8-3.12)
+**Requirements**: Python 3.10+ (tested on 3.10-3.14)
 
 ## Development Setup
 
 ### Prerequisites
 
-**All platforms**: Ensure you have Python 3.8+ and git installed.
+**All platforms**: Ensure you have Python 3.10+ and git installed.
 
 ### Installation
 
@@ -99,7 +99,7 @@ python -m pytest -v
 **All quality checks** (recommended before committing):
 
 ```bash
-uv run pre-commit run --all-files
+uv run prek run --all-files
 ```
 
 **Individual tools**:
@@ -116,10 +116,10 @@ uv run pylint perprof/
 uv run mypy perprof/
 ```
 
-**Setup pre-commit hooks** (runs automatically on git commit):
+**Setup prek hooks** (runs automatically on git commit):
 
 ```bash
-uv run pre-commit install
+uv run prek install
 ```
 
 ### Quick Start / Demo
@@ -299,14 +299,14 @@ uv sync --group dev
 
 **Tests fail with pandas/numpy warnings**:
 
-- Warnings are expected (numpy 2.0 compatibility constraints)
+- A pandas `delim_whitespace` FutureWarning is expected
 - All functionality works correctly despite warnings
 
-**Pre-commit hooks fail**:
+**Prek hooks fail**:
 
 ```bash
 # Fix formatting issues automatically
-uv run pre-commit run --all-files
+uv run prek run --all-files
 ```
 
 **Performance/memory issues with large datasets**:
@@ -324,31 +324,34 @@ uv run pre-commit run --all-files
 
 ### Dependency Constraints
 
-**Compatibility matrix**:
+**Compatibility matrix** (see `pyproject.toml`):
 
-- **Python**: 3.8+ (tested on 3.8-3.12)
-- **numpy**: `<2.0` (ABI compatibility with pandas 1.x and bokeh 2.x)
-- **pandas**: 1.x series (performance and API stability)
-- **bokeh**: 2.x series (compatible with numpy <2.0)
+- **Python**: 3.10+ (tested on 3.10-3.14)
+- **numpy**: `>=1.20,<3`
+- **pandas**: `>=1,<3`
+- **bokeh**: `>=2,<4`
 
-**Why these constraints**: Resolves import errors and ensures all backends work correctly. All functionality is preserved.
+**Cooldown**: `[tool.uv] exclude-newer = "1 week"` keeps releases younger than a week out of `uv.lock`.
 
 ### Code Quality Tools
 
-**Pre-commit hooks** (run automatically on `git commit`):
+**prek hooks** (run automatically on `git commit`, config in `.pre-commit-config.yaml`):
 
-- **ruff** - Fast Python linting and formatting (replaces black, isort, flake8)
+- **ruff** - Fast Python linting and formatting (pinned to the ruff version in `uv.lock`)
 - **mypy** - Static type checking
-- **markdownlint** - Markdown formatting consistency
-- **lychee** - Fast link checking for documentation
-- **prospector** - Additional static analysis
+- **markdownlint**, **yamllint**, **typos**, **actionlint** - Markdown, YAML, spelling and workflow checks
+- **uv-lock** - Keeps `uv.lock` in step with `pyproject.toml`
 - **validate-pyproject** - TOML file validation
+
+Hook revs and GitHub Actions are pinned to commit SHAs. Update hooks with `uv run prek update`, except ruff, which is bumped by hand together with `uv.lock`. Dependabot updates the actions.
+
+**Link checks**: lychee runs in CI (`link-checker.yml`), not as a hook.
 
 **Manual quality checks**:
 
 ```bash
 # Complete quality assessment
-uv run pre-commit run --all-files
+uv run prek run --all-files
 ```
 
 ### Test Coverage
@@ -385,9 +388,9 @@ uv sync --group dev
 
 # 5. Test your changes
 uv run pytest -v
-uv run pre-commit run --all-files
+uv run prek run --all-files
 
-# 6. Commit (pre-commit hooks run automatically)
+# 6. Commit (prek hooks run automatically)
 git add .
 git commit -m "Your descriptive commit message"
 
@@ -421,7 +424,7 @@ git checkout -b release-v1.x.y
 
 # 3. Verify everything works
 uv run pytest -v
-uv run pre-commit run --all-files
+uv run prek run --all-files
 
 # 4. Create PR, merge after CI passes
 
@@ -438,11 +441,11 @@ git push origin v1.x.y
 
 1. Fork the repository on GitHub
 2. Follow the standard workflow above
-3. Ensure all tests pass and pre-commit hooks succeed
+3. Ensure all tests pass and prek hooks succeed
 4. Write clear commit messages explaining the "why" not just "what"
 5. Reference any related issues in your PR description
 
-**Code style**: Automatically enforced by pre-commit hooks (ruff, mypy, etc.)
+**Code style**: Automatically enforced by prek hooks (ruff, mypy, etc.)
 
 ## Important Instruction Reminders
 

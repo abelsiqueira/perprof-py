@@ -15,7 +15,7 @@ def load_data(parser_options):
     """Load the data.
 
     Args:
-        parser_options (dict): the configuration dicionary
+        parser_options (dict): the configuration dictionary
     """
     data = {}
     for file_ in parser_options["files"]:
@@ -51,7 +51,7 @@ class Pdata:
         self.already_scaled = False
         self.tablename = profiler_options["output"]
 
-        self.solvers = sorted(list(self.data.keys()))
+        self.solvers = sorted(self.data.keys())
         self.problems = {x for v in self.data.values() for x in v}
         self.number_problems = len(self.problems)
 
@@ -160,9 +160,7 @@ class Pdata:
         if not self.already_scaled:
             self.scale()
 
-        try:
-            self.ppsbt
-        except AttributeError:
+        if not hasattr(self, "ppsbt"):
             self.set_percent_problems_solved_by_time()
 
     def plot(self):
@@ -174,9 +172,7 @@ class Pdata:
         if not self.already_scaled:
             self.scale()
 
-        try:
-            self.ppsbt
-        except AttributeError:
+        if not hasattr(self, "ppsbt"):
             self.set_percent_problems_solved_by_time()
 
         if self.tablename is None:

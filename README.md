@@ -69,7 +69,7 @@ uv sync --extra docs --all-groups
 uv run pytest --cov=perprof --cov-report=html --cov-report=term
 
 # Run code quality checks
-uv run pre-commit run --all-files
+uv run prek run --all-files
 ```
 
 For more details, see the [documentation](https://abelsiqueira.github.io/perprof-py/latest).

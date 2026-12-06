@@ -11,7 +11,7 @@ authors = [
 ]
 description = "A python module for performance profiling (as described by Dolan and Moré)"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 keywords = ["benchmark", "comparison", "performance profile"]
 license = {file = "LICENSE"}
 classifiers = [
@@ -41,11 +41,6 @@ perprof = "perprof.main:main"
 repository = "https://github.com/abelsiqueira/perprof-py"
 documentation = "https://perprof-py.readthedocs.org/en/latest/"
 
-[tool.isort]
-lines_after_impots = 2
-force_single_line = 1
-src_paths = "bird_cloud_gnn,tests"
-
 [tool.pytest.ini_options]
 testpaths = ["tests", "perprof"]
 addopts = "--doctest-modules --ignore=perprof/examples/"
@@ -74,16 +69,18 @@ namespaces = false
 [tool.setuptools.package-data]
 perprof = ["locale/*/*/*.mo", "examples/*.table"]
 
+[tool.uv]
+# Cooldown: skip releases younger than a week when locking.
+exclude-newer = "1 week"
+
 [dependency-groups]
 test = [
     "pytest",
     "pytest-cov",
 ]
 lint = [
-    "black",
+    "prek",
     "ruff",
-    "isort",
-    "pre-commit",
     "prospector[with_pyroma]",
     "pylint",
 ]

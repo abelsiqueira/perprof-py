@@ -13,26 +13,26 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
-          import:
+          inventories:
             - https://docs.python.org/3/objects.inv
             - https://numpy.org/doc/stable/objects.inv
             - https://docs.scipy.org/doc/scipy/objects.inv
             - https://pandas.pydata.org/docs/objects.inv
           options:
             docstring_options:
-              ignore_init_summary: yes
+              ignore_init_summary: true
             docstring_section_style: list
             docstring_style: google
             heading_level: 3
             members_order: alphabetical
-            merge_init_into_class: no
-            separate_signature: no
-            show_category_heading: yes
-            show_if_no_docstring: no
-            show_root_members_full_path: yes
-            show_signature: yes
-            show_source: yes
-            show_submodules: no
+            merge_init_into_class: false
+            separate_signature: false
+            show_category_heading: true
+            show_if_no_docstring: false
+            show_root_members_full_path: true
+            show_signature: true
+            show_source: true
+            show_submodules: false
   - mike
 
 theme:

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Union
 
 import numpy as np
 import pandas as pd
@@ -64,7 +63,7 @@ class ProfileData:
     """
 
     def __init__(
-        self, *solvers: Union[str, Path, SolverData], subset: list[str] | None = None
+        self, *solvers: str | Path | SolverData, subset: list[str] | None = None
     ) -> None:
         """Initialize performance profile with solver data or file paths.
 
@@ -105,7 +104,8 @@ class ProfileData:
             elif isinstance(solver, SolverData):
                 self.solvers.append(solver)
             else:
-                raise ValueError(f"Unexpected type for solver input: {type(solver)}")
+                # Documented API raises ValueError; TypeError would break callers.
+                raise ValueError(f"Unexpected type for solver input: {type(solver)}")  # noqa: TRY004
         self.subset = subset
 
         # Variables that will be filled by self.process()
