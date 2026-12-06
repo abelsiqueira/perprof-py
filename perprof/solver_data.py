@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from io import StringIO
 from pathlib import Path
-from typing import TypedDict, Union
+from typing import TypedDict
 
 import numpy as np
 import pandas as pd
@@ -72,7 +72,7 @@ class SolverData:
     def __init__(
         self,
         algname: str,
-        data: Union[str, Path, pd.DataFrame],
+        data: str | Path | pd.DataFrame,
         success: list[str] | None = None,
         read_csv_args: dict | None = None,
     ) -> None:
@@ -136,7 +136,7 @@ class SolverData:
                 self.data[col] = np.nan
 
 
-def read_table(filename: Union[str, Path]) -> SolverData:
+def read_table(filename: str | Path) -> SolverData:
     """Read solver data from YAML-formatted table file.
 
     Parses files with YAML front matter and tabular data. Standard format for
