@@ -47,6 +47,13 @@ def test_output_formats(backend, outputs):
             assert data.output == f"performance-profile.{output}"
 
 
+def test_bokeh_plot(tmp_path):
+    args = set_arguments(["--bokeh", "--demo", "-o", str(tmp_path / "profile")])
+    parser_options, profiler_options = process_arguments(args)
+    bokeh.Profiler(parser_options, profiler_options).plot()
+    assert (tmp_path / "profile.html").exists()
+
+
 def test_only_name():
     for backend in backends:
         args = "--" + backend + " tests/only-name.sample " + goodfiles

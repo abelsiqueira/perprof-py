@@ -7,7 +7,10 @@ import sys
 from . import parse
 
 THIS_DIR, THIS_FILENAME = os.path.split(__file__)
-THIS_TRANSLATION = gettext.translation("perprof", os.path.join(THIS_DIR, "locale"))
+# fallback: a locale with no catalog (e.g. LANG=C.UTF-8) keeps the English strings.
+THIS_TRANSLATION = gettext.translation(
+    "perprof", os.path.join(THIS_DIR, "locale"), fallback=True
+)
 _ = THIS_TRANSLATION.gettext
 
 
