@@ -8,7 +8,10 @@ import bokeh.plotting as plt
 from . import prof
 
 THIS_DIR, THIS_FILENAME = os.path.split(__file__)
-THIS_TRANSLATION = gettext.translation("perprof", os.path.join(THIS_DIR, "locale"))
+# fallback: a locale with no catalog (e.g. LANG=C.UTF-8) keeps the English strings.
+THIS_TRANSLATION = gettext.translation(
+    "perprof", os.path.join(THIS_DIR, "locale"), fallback=True
+)
 _ = THIS_TRANSLATION.gettext
 
 # TODO: Add more colors to list and compatible with others backend
@@ -164,13 +167,13 @@ class Profiler(prof.Pdata):
             p.line(
                 self.times,
                 self.ppsbt[solver],
-                legend=solver,
+                legend_label=solver,
                 line_width=2,
                 line_color=BOKEH_COLOR_LIST[idx % len(BOKEH_COLOR_LIST)],
             )
 
         # Legend
-        p.legend.orientation = "bottom_right"
+        p.legend.location = "bottom_right"
 
         # Help lines
         p.grid.grid_line_color = "black"
